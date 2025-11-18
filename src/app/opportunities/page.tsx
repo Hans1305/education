@@ -31,6 +31,11 @@ export default function OpportunitiesPortal() {
   const { data: session } = useSession();
   const isSignedIn = !!session;
 
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   useEffect(() => {
     fetchOpportunities();
   }, [searchParams]);
@@ -56,6 +61,23 @@ export default function OpportunitiesPortal() {
     // In a real app with Next.js App Router, you'd use router.push
     window.location.search = params.toString();
   };
+
+  if (!isMounted) {
+    return (
+        <div className="min-h-screen bg-background">
+             <div className="relative overflow-hidden bg-as-gradient py-16">
+                 {/* Omitting motion components for skeleton */}
+             </div>
+             <div className="container mx-auto px-4 py-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {[...Array(6)].map((_, i) => (
+                    <Skeleton key={i} className="h-80 w-full rounded-as-card" />
+                    ))}
+                </div>
+             </div>
+        </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">

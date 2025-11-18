@@ -30,10 +30,15 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
   const [isSaved, setIsSaved] = useState(opportunity.isSaved);
   const [isApplying, setIsApplying] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
-  }, []);
+    const timeLeft = Math.ceil(
+      (new Date(opportunity.closing_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+    );
+    setDaysLeft(timeLeft);
+  }, [opportunity.closing_date]);
 
   const { icon: TypeIcon } = typeInfo[opportunity.type];
 
@@ -42,10 +47,6 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
     setIsSaved(!isSaved);
   };
   
-  const daysLeft = Math.ceil(
-    (new Date(opportunity.closing_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
-  );
-
   if (!isMounted) {
     // Render nothing or a placeholder on the server and initial client render
     return null;
@@ -103,7 +104,7 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
             <div className="flex items-center text-sm text-muted-foreground">
               <Calendar className="mr-2 h-4 w-4 text-secondary" />
               Closes: {format(new Date(opportunity.closing_date), 'dd MMM yyyy')}
-              {daysLeft > 0 && daysLeft <= 7 && (
+              {daysLeft !== null && daysLeft > 0 && daysLeft <= 7 && (
                 <span className="ml-2 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
                   {daysLeft} days left!
                 </span>
@@ -143,11 +144,11 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
           <Button
             variant="default"
             className="flex-1"
-            asChild
+            onClick={() => {
+                window.location.href = `/opportunities/${opportunity.id}`;
+            }}
           >
-            <a href={`/opportunities/${opportunity.id}`}>
-              View Details
-            </a>
+            View Details
           </Button>
           {opportunity.applicationStatus ? (
             <Badge variant="secondary">
