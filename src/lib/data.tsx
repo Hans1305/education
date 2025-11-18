@@ -1,4 +1,4 @@
-import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, Briefcase, Sprout, Aperture, Axe, type LucideIcon } from 'lucide-react';
+import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, Briefcase, Sprout, Aperture, Axe, type LucideIcon, Wrench, Plug, Droplets, Sun, Thermometer, ShieldCheck, Car, Tractor, HardHat, Waves, Signal, DoorClosed, Utensils } from 'lucide-react';
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -19,6 +19,19 @@ export const skills: Skill[] = [
   { name: 'Basket Weaving', description: 'Interlacing natural fibers.', Icon: Sprout },
   { name: 'Jewelry Making', description: 'Designing and creating wearable art.', Icon: Aperture },
   { name: 'Sculpture', description: 'Three-dimensional art forms.', Icon: Axe },
+  { name: 'Electrical', description: 'Residential/commercial wiring, safety, code compliance', Icon: Plug },
+  { name: 'Plumbing', description: 'Pipefitting, drainage, water systems, installation', Icon: Droplets },
+  { name: 'Solar', description: 'PV installation, maintenance, grid integration', Icon: Sun },
+  { name: 'HVAC', description: 'Residential & Commercial (R410A, VRF systems, troubleshooting)', Icon: Thermometer },
+  { name: 'General Maintenance', description: 'Multi-family, facilities maintenance', Icon: Wrench },
+  { name: 'Welding & Fabrication', description: 'MIG/TIG/ARC, structural steel, pipeline', Icon: ShieldCheck },
+  { name: 'Automotive Mechanics', description: 'Diesel/petrol engines, diagnostics, EV basics', Icon: Car },
+  { name: 'Agricultural Equipment', description: 'Tractor maintenance, irrigation systems', Icon: Tractor },
+  { name: 'Construction & Masonry', description: 'Bricklaying, concrete work, scaffolding', Icon: HardHat },
+  { name: 'Water Treatment', description: 'Rural water systems, pump maintenance', Icon: Waves },
+  { name: 'Telecommunications', description: 'Fiber optics, tower installation', Icon: Signal },
+  { name: 'Carpentry & Joinery', description: 'Furniture, roofing, formwork', Icon: DoorClosed },
+  { name: 'Hospitality Equipment', description: 'Commercial kitchen maintenance, refrigeration', Icon: Utensils },
 ];
 
 export interface Artisan {
