@@ -22,6 +22,7 @@ const SAQARecordSchema = z.object({
 
 type SaqaRecord = z.infer<typeof SAQARecordSchema>;
 
+
 /**
  * In a real app, this would enroll the user in courses to bridge their skills gap.
  */
@@ -62,7 +63,7 @@ export async function syncSAQARecord(userId: string, saIdNumber: string) {
 
     return mockRecord;
   }
-
+  
   try {
     const response = await axios.post(
       `${SAQA_API_BASE}/nlrd/verify`,
