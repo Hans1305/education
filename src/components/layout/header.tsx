@@ -25,6 +25,7 @@ import {
 const navLinks = [
   { href: '#skills', label: 'Skills' },
   { href: '#artisans', label: 'Artisans' },
+  { href: '/opportunities', label: 'Opportunities' },
   { href: '#recommend', label: 'Recommend' },
   { href: '#contact', label: 'Contact' },
 ];
