@@ -5,6 +5,10 @@
 @layer base {
   :root {
     /* Custom brand variables */
+    --lime-primary: #B1FF09;
+    --green-secondary: #86E715;
+    --dark-charcoal: #2D3436;
+
     --as-primary: 79 100% 51%; /* #B1FF09 */
     --as-secondary: 78 82% 49%; /* #86E715 */
     --as-charcoal: 210 11% 20%; /* #2D3436 */
@@ -90,5 +94,28 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', system-ui, sans-serif;
     font-weight: 800;
+  }
+}
+
+@layer utilities {
+  .opportunity-gradient {
+    background: linear-gradient(135deg, var(--lime-primary) 0%, var(--green-secondary) 100%);
+  }
+
+  .border-3 {
+    border-width: 3px;
+  }
+
+  .opportunities-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .opportunities-scroll::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  .opportunities-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--lime-primary), var(--green-secondary));
+    border-radius: 10px;
+    border: 2px solid var(--dark-charcoal);
   }
 }
