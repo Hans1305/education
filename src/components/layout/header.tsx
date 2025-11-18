@@ -11,6 +11,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Logo } from '../icons/logo';
+import { useUser } from '@/firebase';
 
 const navLinks = [
   { href: '#skills', label: 'Skills' },
@@ -20,6 +21,8 @@ const navLinks = [
 ];
 
 export function Header() {
+  const user = useUser();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
@@ -73,8 +76,14 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost" className="rounded-as-button">Sign In</Button>
-          <Button className="rounded-as-button">Sign Up</Button>
+          {user ? (
+            <p>Welcome, {user.email}</p>
+          ) : (
+            <>
+              <Button variant="ghost" className="rounded-as-button">Sign In</Button>
+              <Button className="rounded-as-button">Sign Up</Button>
+            </>
+          )}
         </div>
       </div>
     </header>
