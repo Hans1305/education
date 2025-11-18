@@ -14,4 +14,8 @@ export const api = {
     }
     return Promise.resolve([]);
   },
+  post: async (url: string, data: any) => {
+    console.log(`Making POST request to ${url} with data:`, data);
+    return Promise.resolve({ success: true });
+  }
 };
