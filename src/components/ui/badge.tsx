@@ -15,6 +15,8 @@ const badgeVariants = cva(
         destructive:
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "text-foreground",
+        seta: "bg-as-charcoal text-as-lightgray border-as-charcoal",
+        rpl: "bg-as-secondary text-as-charcoal border-as-secondary font-bold"
       },
     },
     defaultVariants: {
