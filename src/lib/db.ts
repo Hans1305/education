@@ -18,4 +18,16 @@ export const db = {
         return { id: options.where.id, ...options.data };
     }
   },
+  userSaqaVerification: {
+    create: async (options: { data: any }) => {
+      console.log('Creating SAQA verification record:', options.data);
+      return { id: 'mock-saqa-verification-id-123', ...options.data };
+    },
+  },
+  gapAnalysis: {
+     create: async (options: { data: any }) => {
+      console.log('Creating gap analysis record:', options.data);
+      return { id: 'mock-gap-analysis-id-123', ...options.data };
+    },
+  }
 };
