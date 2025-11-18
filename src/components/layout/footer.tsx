@@ -5,14 +5,14 @@ import { Button } from '../ui/button';
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-as-lightgray">
+    <footer id="contact" className="bg-background border-t">
       <div className="container py-12 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Link href="/" className="inline-block mb-4">
               <Logo />
             </Link>
-            <p className="text-sm text-as-darkgray font-as-body">
+            <p className="text-sm text-muted-foreground font-as-body">
               Connecting you to the heart of African craftsmanship.
             </p>
           </div>
@@ -22,9 +22,9 @@ export function Footer() {
                 Explore
               </h4>
               <ul className="mt-4 space-y-2 text-sm font-as-body">
-                <li><Link href="#skills" className="text-as-darkgray hover:text-primary">Skills</Link></li>
-                <li><Link href="#artisans" className="text-as-darkgray hover:text-primary">Find Artisans</Link></li>
-                <li><Link href="#" className="text-as-darkgray hover:text-primary">About Us</Link></li>
+                <li><Link href="#skills" className="text-muted-foreground hover:text-primary">Skills</Link></li>
+                <li><Link href="#artisans" className="text-muted-foreground hover:text-primary">Find Artisans</Link></li>
+                <li><Link href="#" className="text-muted-foreground hover:text-primary">About Us</Link></li>
               </ul>
             </div>
             <div>
@@ -32,9 +32,9 @@ export function Footer() {
                 Support
               </h4>
               <ul className="mt-4 space-y-2 text-sm font-as-body">
-                <li><Link href="#" className="text-as-darkgray hover:text-primary">FAQ</Link></li>
-                <li><Link href="#" className="text-as-darkgray hover:text-primary">Contact</Link></li>
-                <li><Link href="#" className="text-as-darkgray hover:text-primary">Terms of Service</Link></li>
+                <li><Link href="#" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
+                <li><Link href="#" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+                <li><Link href="#" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
               </ul>
             </div>
             <div>
@@ -55,7 +55,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t pt-8 text-center text-sm text-as-darkgray font-as-body">
+        <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground font-as-body">
           <p>&copy; {new Date().getFullYear()} Artsan Skills Afriq. All rights reserved.</p>
         </div>
       </div>

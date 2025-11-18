@@ -58,23 +58,23 @@ export function SkillRecommendation() {
   };
 
   return (
-    <section id="recommend" className="container">
+    <section id="recommend" className="container py-16 md:py-24">
       <div className="text-center">
-        <h2 className="text-3xl font-as-header font-bold md:text-4xl text-as-charcoal">
+        <h2 className="text-3xl font-as-header font-bold md:text-4xl text-foreground">
           Need a Helping Hand?
         </h2>
-        <p className="mt-4 max-w-2xl mx-auto text-as-darkgray md:text-lg font-as-body">
+        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground md:text-lg font-as-body">
           Describe your project, and our AI will suggest the perfect artisans from our network to bring your vision to life.
         </p>
       </div>
       <div className="mt-10 grid gap-10 md:grid-cols-2">
-        <Card className="rounded-as-card bg-as-lightgray shadow-as-subtle">
+        <Card className="rounded-as-card bg-card shadow-as-subtle">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-as-header text-as-charcoal">
+            <CardTitle className="flex items-center gap-2 font-as-header text-foreground">
               <Sparkles className="h-6 w-6 text-primary" />
               <span>AI Recommendation Engine</span>
             </CardTitle>
-            <CardDescription className="font-as-body text-as-darkgray">
+            <CardDescription className="font-as-body text-muted-foreground">
               Tell us what you need. The more detail, the better the match.
             </CardDescription>
           </CardHeader>
@@ -98,7 +98,7 @@ export function SkillRecommendation() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={isPending} className="w-full rounded-as-button bg-primary hover:bg-secondary">
+                <Button type="submit" disabled={isPending} className="w-full rounded-as-button bg-primary hover:bg-secondary text-primary-foreground">
                   {isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -112,16 +112,16 @@ export function SkillRecommendation() {
             </Form>
           </CardContent>
         </Card>
-        <Card className="flex flex-col rounded-as-card bg-as-lightgray shadow-as-subtle">
+        <Card className="flex flex-col rounded-as-card bg-card shadow-as-subtle">
           <CardHeader>
-            <CardTitle className="font-as-header text-as-charcoal">Suggested Artisans</CardTitle>
-            <CardDescription className="font-as-body text-as-darkgray">
+            <CardTitle className="font-as-header text-foreground">Suggested Artisans</CardTitle>
+            <CardDescription className="font-as-body text-muted-foreground">
               Here are some artisans who might be a great fit for your project.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-1 flex items-center justify-center">
             {isPending ? (
-              <div className="text-center text-as-darkgray">
+              <div className="text-center text-muted-foreground">
                 <Loader2 className="mx-auto h-8 w-8 animate-spin" />
                 <p className="mt-2 font-as-body">Finding matches...</p>
               </div>
@@ -131,14 +131,14 @@ export function SkillRecommendation() {
                   <li key={index} className="flex items-center gap-3 rounded-as-card border bg-background p-3">
                     <UserCheck className="h-5 w-5 text-green-500" />
                     <span className="font-medium font-as-body">{name}</span>
-                    <Button variant="outline" size="sm" className="ml-auto rounded-as-button border-as-outer">
+                    <Button variant="outline" size="sm" className="ml-auto rounded-as-button border-foreground border-as-outer">
                       View
                     </Button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <div className="text-center text-as-darkgray font-as-body">
+              <div className="text-center text-muted-foreground font-as-body">
                 <p>Your artisan recommendations will appear here.</p>
               </div>
             )}
