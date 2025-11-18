@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu } from 'lucide-react';
+import { Menu, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -11,7 +11,16 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Logo } from '../icons/logo';
-import { useUser } from '@/firebase';
+import { useSession, signIn, signOut } from 'next-auth/react';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
 
 const navLinks = [
   { href: '#skills', label: 'Skills' },
@@ -21,7 +30,8 @@ const navLinks = [
 ];
 
 export function Header() {
-  const { user } = useUser();
+  const { data: session } = useSession();
+  const user = session?.user;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -43,7 +53,6 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Mobile Menu */}
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger asChild>
@@ -77,11 +86,39 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           {user ? (
-            <p>Welcome, {user.email}</p>
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={user.image ?? ''} alt={user.name ?? 'user avatar'} />
+                      <AvatarFallback>{user.name?.[0]}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{user.name}</p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => signOut()}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
           ) : (
             <>
-              <Button variant="ghost" className="rounded-as-button">Sign In</Button>
-              <Button className="rounded-as-button">Sign Up</Button>
+              <Button variant="ghost" className="rounded-as-button" onClick={() => signIn('google')}>
+                Sign In
+              </Button>
+              <Button className="rounded-as-button" onClick={() => signIn('google')}>
+                Sign Up
+              </Button>
             </>
           )}
         </div>
