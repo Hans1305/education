@@ -19,7 +19,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       <text
         x="10"
         y="35"
-        fontFamily="'PT Sans', sans-serif"
+        fontFamily="'Montserrat', sans-serif"
         fontSize="28"
         fontWeight="bold"
         fill="url(#logo-gradient)"
@@ -29,7 +29,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       <text
         x="130"
         y="35"
-        fontFamily="'PT Sans', sans-serif"
+        fontFamily="'Montserrat', sans-serif"
         fontSize="28"
         fontWeight="normal"
         fill="hsl(var(--foreground))"

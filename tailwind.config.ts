@@ -16,10 +16,13 @@ export default {
       },
     },
     extend: {
+      backgroundImage: {
+        'as-gradient': 'linear-gradient(135deg, #B1FF09 0%, #86E715 100%)',
+      },
       fontFamily: {
-        body: ['"PT Sans"', 'sans-serif'],
-        headline: ['"PT Sans"', 'sans-serif'],
-        code: ['monospace'],
+        'as-header': ['Montserrat', 'system-ui', 'sans-serif'],
+        'as-body': ['Inter', 'system-ui', 'sans-serif'],
+        'as-code': ['JetBrains Mono', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -67,6 +70,15 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        'as-card': '8px',
+        'as-button': '12px',
+      },
+      boxShadow: {
+        'as-subtle': '0 4px 12px rgba(45, 52, 54, 0.1)',
+      },
+      borderWidth: {
+        'as-inner': '2px',
+        'as-outer': '3px',
       },
       keyframes: {
         'accordion-down': {
@@ -92,5 +104,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('@tailwindcss/forms')({ strategy: 'class' })],
 } satisfies Config;

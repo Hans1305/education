@@ -60,21 +60,21 @@ export function SkillRecommendation() {
   return (
     <section id="recommend" className="container">
       <div className="text-center">
-        <h2 className="text-3xl font-headline font-bold md:text-4xl">
+        <h2 className="text-3xl font-as-header font-bold md:text-4xl text-as-charcoal">
           Need a Helping Hand?
         </h2>
-        <p className="mt-4 max-w-2xl mx-auto text-muted-foreground md:text-lg">
+        <p className="mt-4 max-w-2xl mx-auto text-as-darkgray md:text-lg font-as-body">
           Describe your project, and our AI will suggest the perfect artisans from our network to bring your vision to life.
         </p>
       </div>
       <div className="mt-10 grid gap-10 md:grid-cols-2">
-        <Card>
+        <Card className="rounded-as-card bg-as-lightgray shadow-as-subtle">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 font-as-header text-as-charcoal">
               <Sparkles className="h-6 w-6 text-primary" />
               <span>AI Recommendation Engine</span>
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="font-as-body text-as-darkgray">
               Tell us what you need. The more detail, the better the match.
             </CardDescription>
           </CardHeader>
@@ -86,11 +86,11 @@ export function SkillRecommendation() {
                   name="projectRequirements"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Project Description</FormLabel>
+                      <FormLabel className="font-as-header">Project Description</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="e.g., 'I need a custom-made beaded necklace for a wedding ceremony, incorporating traditional Masai colors...' or 'Looking for a carpenter to build a rustic coffee table from reclaimed wood.'"
-                          className="min-h-[150px]"
+                          placeholder="e.g., 'I need a custom-made beaded necklace for a wedding ceremony...' or 'Looking for a carpenter to build a rustic coffee table...'"
+                          className="min-h-[150px] font-as-body rounded-as-card"
                           {...field}
                         />
                       </FormControl>
@@ -98,7 +98,7 @@ export function SkillRecommendation() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={isPending} className="w-full">
+                <Button type="submit" disabled={isPending} className="w-full rounded-as-button bg-primary hover:bg-secondary">
                   {isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -112,33 +112,33 @@ export function SkillRecommendation() {
             </Form>
           </CardContent>
         </Card>
-        <Card className="flex flex-col">
+        <Card className="flex flex-col rounded-as-card bg-as-lightgray shadow-as-subtle">
           <CardHeader>
-            <CardTitle>Suggested Artisans</CardTitle>
-            <CardDescription>
+            <CardTitle className="font-as-header text-as-charcoal">Suggested Artisans</CardTitle>
+            <CardDescription className="font-as-body text-as-darkgray">
               Here are some artisans who might be a great fit for your project.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex-1 flex items-center justify-center">
             {isPending ? (
-              <div className="text-center text-muted-foreground">
+              <div className="text-center text-as-darkgray">
                 <Loader2 className="mx-auto h-8 w-8 animate-spin" />
-                <p className="mt-2">Finding matches...</p>
+                <p className="mt-2 font-as-body">Finding matches...</p>
               </div>
             ) : recommendations.length > 0 ? (
               <ul className="w-full space-y-3">
                 {recommendations.map((name, index) => (
-                  <li key={index} className="flex items-center gap-3 rounded-md border bg-background p-3">
+                  <li key={index} className="flex items-center gap-3 rounded-as-card border bg-background p-3">
                     <UserCheck className="h-5 w-5 text-green-500" />
-                    <span className="font-medium">{name}</span>
-                    <Button variant="outline" size="sm" className="ml-auto">
+                    <span className="font-medium font-as-body">{name}</span>
+                    <Button variant="outline" size="sm" className="ml-auto rounded-as-button border-as-outer">
                       View
                     </Button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <div className="text-center text-muted-foreground">
+              <div className="text-center text-as-darkgray font-as-body">
                 <p>Your artisan recommendations will appear here.</p>
               </div>
             )}

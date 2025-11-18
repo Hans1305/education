@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, Sprout } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -73,8 +73,8 @@ export function Header() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button variant="ghost">Sign In</Button>
-          <Button>Sign Up</Button>
+          <Button variant="ghost" className="rounded-as-button">Sign In</Button>
+          <Button className="rounded-as-button">Sign Up</Button>
         </div>
       </div>
     </header>
