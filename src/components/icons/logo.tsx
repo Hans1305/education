@@ -27,7 +27,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         ArtsanSkills
       </text>
       <text
-        x="130"
+        x="135"
         y="35"
         fontFamily="'Montserrat', sans-serif"
         fontSize="28"
