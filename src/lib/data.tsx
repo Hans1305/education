@@ -1,4 +1,5 @@
 
+
 import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, Briefcase, Sprout, Aperture, Axe, type LucideIcon, Wrench, Plug, Droplets, Sun, Thermometer, ShieldCheck, Car, Tractor, HardHat, Waves, Signal, DoorClosed, Utensils } from 'lucide-react';
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
@@ -93,6 +94,9 @@ export interface Opportunity {
   description: string;
   nqf_level?: number;
   featured: boolean;
+  required_skills: string[];
+  isSaved?: boolean;
+  applicationStatus?: string | null;
 }
 
 export const opportunities: Opportunity[] = [
@@ -107,6 +111,9 @@ export const opportunities: Opportunity[] = [
     description: 'Assist with the installation and maintenance of residential and commercial solar PV systems. A great opportunity to grow in the green energy sector.',
     nqf_level: 4,
     featured: true,
+    required_skills: ['Solar PV', 'Electrical Safety', 'Hand Tools'],
+    isSaved: false,
+    applicationStatus: null,
   },
   {
     id: 'opp-2',
@@ -119,6 +126,9 @@ export const opportunities: Opportunity[] = [
     description: 'A 12-month program combining theoretical knowledge with practical, on-site plumbing experience. Stipend included.',
     nqf_level: 2,
     featured: false,
+    required_skills: ['Pipefitting', 'Drainage Systems'],
+    isSaved: true,
+    applicationStatus: null,
   },
   {
     id: 'opp-3',
@@ -131,6 +141,9 @@ export const opportunities: Opportunity[] = [
     description: 'Gain hands-on experience in troubleshooting and maintaining commercial HVAC systems. Work alongside senior technicians.',
     nqf_level: 3,
     featured: false,
+    required_skills: ['HVAC Systems', 'Troubleshooting', 'R410A'],
+    isSaved: false,
+    applicationStatus: 'Applied',
   },
   {
     id: 'opp-4',
@@ -143,5 +156,8 @@ export const opportunities: Opportunity[] = [
     description: 'Full-cost bursary for students pursuing a diploma or degree in Electrical Engineering. Must have a strong academic record.',
     nqf_level: 6,
     featured: true,
+    required_skills: ['Mathematics', 'Physical Science'],
+    isSaved: false,
+    applicationStatus: null,
   },
 ];

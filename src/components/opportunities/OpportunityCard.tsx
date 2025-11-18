@@ -1,22 +1,15 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Calendar, GraduationCap, MapPin, Star } from 'lucide-react';
-import type { Opportunity } from '@/lib/data';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar, MapPin, Users, ExternalLink, Bookmark, BookmarkCheck, Briefcase, GraduationCap } from 'lucide-react';
+import { format, formatDistanceToNow } from 'date-fns';
+import { Opportunity } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { formatDistanceToNow } from 'date-fns';
-
-interface OpportunityCardProps {
-  opportunity: Opportunity;
-  isFeatured?: boolean;
-}
 
 const typeInfo = {
     job: { icon: Briefcase, label: 'Job', color: 'bg-blue-500' },
@@ -24,65 +17,142 @@ const typeInfo = {
     internship: { icon: Briefcase, label: 'Internship', color: 'bg-purple-500' },
     bursary: { icon: GraduationCap, label: 'Bursary', color: 'bg-yellow-500' },
     tender: { icon: Briefcase, label: 'Tender', color: 'bg-red-500' },
+};
+
+interface OpportunityCardProps {
+  opportunity: Opportunity;
+  isFeatured?: boolean;
 }
 
 export function OpportunityCard({ opportunity, isFeatured = false }: OpportunityCardProps) {
+  const [isSaved, setIsSaved] = useState(opportunity.isSaved);
+  const [isApplying, setIsApplying] = useState(false);
+
   const { icon: TypeIcon } = typeInfo[opportunity.type];
 
-  const closingDate = new Date(opportunity.closing_date);
-  const closingDateLabel = `Closes in ${formatDistanceToNow(closingDate, { addSuffix: true })}`;
+  const handleSave = async () => {
+    // Mock saving logic
+    setIsSaved(!isSaved);
+  };
+  
+  const daysLeft = Math.ceil(
+    (new Date(opportunity.closing_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
+  );
 
   return (
-    <Card
-      className={cn(
-        'flex flex-col transition-all duration-300 hover:shadow-as-subtle hover:-translate-y-1 rounded-as-card bg-card',
-        isFeatured ? 'border-primary border-2' : ''
-      )}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="h-full"
     >
-      <CardHeader className="pb-4">
-         {isFeatured && (
-          <div className="flex items-center gap-2 text-sm font-bold text-primary mb-2">
-            <Star className="h-4 w-4" />
-            <span>Featured</span>
-          </div>
+      <Card className={cn(
+        'relative flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-as-subtle hover:-translate-y-1 rounded-as-card bg-card',
+        isFeatured ? 'border-primary border-2' : ''
+      )}>
+        <div className="absolute inset-x-0 top-0 h-1 bg-as-gradient" />
+        
+        {isFeatured && (
+          <Badge className="absolute right-4 top-4 z-10 bg-primary text-primary-foreground">
+            Featured
+          </Badge>
         )}
-        <CardTitle className="text-xl font-bold font-as-header text-foreground">
-          {opportunity.title}
-        </CardTitle>
-        <CardDescription className="font-semibold text-primary">
-          {opportunity.organization}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex-grow space-y-4">
-        <p className="text-muted-foreground text-sm line-clamp-3">
-          {opportunity.description}
-        </p>
-        <div className="flex flex-wrap gap-2 items-center text-sm">
+
+        <CardHeader>
+          <div className="flex items-start justify-between">
             <Badge variant="secondary" className={cn("capitalize", typeInfo[opportunity.type].color)}>
                 <TypeIcon className="h-3 w-3 mr-1.5" />
                 {opportunity.type}
             </Badge>
+            <button
+              onClick={handleSave}
+              className="rounded-lg p-2 transition-colors hover:bg-primary/10"
+              aria-label={isSaved ? 'Remove from saved' : 'Save opportunity'}
+            >
+              {isSaved ? (
+                <BookmarkCheck className="h-5 w-5 text-primary" />
+              ) : (
+                <Bookmark className="h-5 w-5 text-foreground" />
+              )}
+            </button>
+          </div>
+          <CardTitle className="mt-3 text-xl font-as-header font-bold text-foreground">
+            {opportunity.title}
+          </CardTitle>
+          <p className="text-sm font-medium text-muted-foreground">{opportunity.organization}</p>
+        </CardHeader>
+
+        <CardContent className="flex-grow">
+          <div className="space-y-3">
+            <div className="flex items-center text-sm text-muted-foreground">
+              <MapPin className="mr-2 h-4 w-4 text-primary" />
+              {opportunity.location || 'South Africa'}
+            </div>
+            <div className="flex items-center text-sm text-muted-foreground">
+              <Calendar className="mr-2 h-4 w-4 text-secondary" />
+              Closes: {format(new Date(opportunity.closing_date), 'dd MMM yyyy')}
+              {daysLeft > 0 && daysLeft <= 7 && (
+                <span className="ml-2 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">
+                  {daysLeft} days left!
+                </span>
+              )}
+            </div>
             {opportunity.nqf_level && (
-                <Badge variant="outline">NQF Level {opportunity.nqf_level}</Badge>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Users className="mr-2 h-4 w-4 text-primary" />
+                NQF Level {opportunity.nqf_level}
+              </div>
             )}
-        </div>
-      </CardContent>
-      <CardFooter className="flex-col items-start gap-4 pt-4 border-t">
-        <div className="w-full flex justify-between text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4" />
-                <span>{opportunity.location}</span>
-            </div>
-             <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                <span>{closingDateLabel}</span>
-            </div>
-        </div>
-        <div className="w-full flex gap-2">
-            <Button className="flex-1" variant="default">View Details</Button>
-            <Button className="flex-1" variant="outline">Save</Button>
-        </div>
-      </CardFooter>
-    </Card>
+            {opportunity.required_skills && opportunity.required_skills.length > 0 && (
+              <div className="pt-2">
+                <p className="mb-1 text-xs font-semibold text-foreground">Required Skills:</p>
+                <div className="flex flex-wrap gap-1">
+                  {opportunity.required_skills.slice(0, 3).map((skill) => (
+                    <Badge
+                      key={skill}
+                      variant="outline"
+                      className="border-primary text-xs text-foreground"
+                    >
+                      {skill}
+                    </Badge>
+                  ))}
+                  {opportunity.required_skills.length > 3 && (
+                    <Badge variant="secondary">
+                      +{opportunity.required_skills.length - 3} more
+                    </Badge>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex gap-2 pt-4 border-t">
+          <Button
+            asChild
+            variant="default"
+            className="flex-1"
+          >
+            <a href={`/opportunities/${opportunity.id}`} className="w-full">
+              View Details
+            </a>
+          </Button>
+          {opportunity.applicationStatus ? (
+            <Badge variant="secondary">
+              {opportunity.applicationStatus}
+            </Badge>
+          ) : (
+            <Button
+              onClick={() => setIsApplying(true)}
+              variant="outline"
+              className="flex-1"
+            >
+              <ExternalLink className="mr-2 h-4 w-4" />
+              Apply Now
+            </Button>
+          )}
+        </CardFooter>
+      </Card>
+    </motion.div>
   );
 }
