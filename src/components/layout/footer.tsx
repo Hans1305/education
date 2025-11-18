@@ -43,21 +43,21 @@ export function Footer() {
                 Connect
               </h4>
               <div className="mt-4 flex space-x-2">
-                <Button variant="ghost" size="icon" asChild>
-                  <a href="#" aria-label="Facebook">
+                <a href="#" aria-label="Facebook">
+                  <Button variant="ghost" size="icon">
                     <Facebook className="h-5 w-5" />
-                  </a>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <a href="#" aria-label="Twitter">
+                  </Button>
+                </a>
+                <a href="#" aria-label="Twitter">
+                  <Button variant="ghost" size="icon">
                     <Twitter className="h-5 w-5" />
-                  </a>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <a href="#" aria-label="Instagram">
+                  </Button>
+                </a>
+                <a href="#" aria-label="Instagram">
+                  <Button variant="ghost" size="icon">
                     <Instagram className="h-5 w-5" />
-                  </a>
-                </Button>
+                  </Button>
+                </a>
               </div>
             </div>
           </div>
