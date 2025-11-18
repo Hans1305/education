@@ -1,4 +1,8 @@
-import { opportunities } from '@/lib/data';
+
+'use client';
+
+import { useEffect, useState } from 'react';
+import { opportunities as staticOpportunities, type Opportunity } from '@/lib/data';
 import { OpportunityCard } from '@/components/opportunities/OpportunityCard';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -10,8 +14,31 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function OpportunitiesPage() {
+  const [opportunities, setOpportunities] = useState<Opportunity[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchOpportunities() {
+      try {
+        // In a real app, you'd fetch from your API
+        // For now, we simulate a fetch
+        // const res = await fetch('/api/opportunities');
+        // const data = await res.json();
+        // setOpportunities(data);
+        setOpportunities(staticOpportunities); // Using static data for now
+      } catch (error) {
+        console.error("Failed to fetch opportunities", error);
+        // Handle error state
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchOpportunities();
+  }, []);
+
   const featuredOpportunities = opportunities.filter((opp) => opp.featured);
   const otherOpportunities = opportunities.filter((opp) => !opp.featured);
 
@@ -55,30 +82,64 @@ export default function OpportunitiesPage() {
       </section>
 
       <main className="container py-12 md:py-16">
-        {featuredOpportunities.length > 0 && (
-          <section className="mb-16">
-            <h2 className="text-3xl font-as-header font-bold mb-6 text-primary">
-              Featured Opportunities
-            </h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {featuredOpportunities.map((opp) => (
-                <OpportunityCard key={opp.id} opportunity={opp} isFeatured />
-              ))}
-            </div>
-          </section>
-        )}
+        {isLoading ? (
+          <OpportunitySkeleton />
+        ) : (
+          <>
+            {featuredOpportunities.length > 0 && (
+              <section className="mb-16">
+                <h2 className="text-3xl font-as-header font-bold mb-6 text-primary">
+                  Featured Opportunities
+                </h2>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {featuredOpportunities.map((opp) => (
+                    <OpportunityCard key={opp.id} opportunity={opp} isFeatured />
+                  ))}
+                </div>
+              </section>
+            )}
 
-        <section>
-          <h2 className="text-3xl font-as-header font-bold mb-8">
-            All Opportunities
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {otherOpportunities.map((opp) => (
-              <OpportunityCard key={opp.id} opportunity={opp} />
-            ))}
-          </div>
-        </section>
+            <section>
+              <h2 className="text-3xl font-as-header font-bold mb-8">
+                All Opportunities
+              </h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {otherOpportunities.map((opp) => (
+                  <OpportunityCard key={opp.id} opportunity={opp} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
       </main>
     </div>
   );
+}
+
+
+function OpportunitySkeleton() {
+  return (
+    <>
+      <section className="mb-16">
+        <h2 className="text-3xl font-as-header font-bold mb-6 text-primary">
+          Featured Opportunities
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {[...Array(2)].map((_, i) => (
+            <Skeleton key={i} className="h-[250px] w-full rounded-as-card" />
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2 className="text-3xl font-as-header font-bold mb-8">
+          All Opportunities
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[...Array(3)].map((_, i) => (
+            <Skeleton key={i} className="h-[250px] w-full rounded-as-card" />
+          ))}
+        </div>
+      </section>
+    </>
+  )
 }
