@@ -1,5 +1,10 @@
+
 import { AuthOptions } from 'next-auth';
 import Auth0Provider from 'next-auth/providers/auth0';
+import { db } from '@/lib/db';
+import { syncSAQARecord } from '@/lib/saqa-integration';
+import { initializeLearnerWallet } from '@/lib/wallet';
+
 
 export const nextAuthOptions: AuthOptions = {
   providers: [
@@ -19,27 +24,76 @@ export const nextAuthOptions: AuthOptions = {
     strategy: 'jwt',
   },
   callbacks: {
-    async jwt({ token, user, account }) {
+    async jwt({ token, user, account, profile }) {
       if (account) {
         token.accessToken = account.access_token;
       }
-      if (user) {
-        // This is a simplified role mapping. In a real app, you might get this
-        // from a custom claim on the Auth0 token.
-        token.role = 'learner'; // default role
+       if (profile) {
+        token.picture = profile.picture;
       }
+      if (user) {
+        token.role = 'learner'; 
+      }
+      
+      // Post-authentication hook logic
+      if (user && user.email && user.sub) {
+        const dbUser = await db.users.upsert({
+          where: { auth0_id: user.sub },
+          update: {
+            last_login: new Date(),
+          },
+          create: {
+            auth0_id: user.sub,
+            email: user.email,
+            first_name: user.given_name,
+            last_name: user.family_name,
+            sa_id_number: user.sa_id_number, // Assumes custom claim is set in Auth0
+          },
+        });
+
+        // Sync with SAQA NLRD if SA ID provided
+        if (dbUser.sa_id_number && !dbUser.home_affairs_verified) {
+          try {
+            await syncSAQARecord(dbUser.id, dbUser.sa_id_number);
+            await db.users.update({
+              where: { id: dbUser.id },
+              data: { home_affairs_verified: true },
+            });
+          } catch (error) {
+            console.error('SAQA sync failed:', error);
+            // Decide if you want to block login or just log the error
+          }
+        }
+        
+        await initializeLearnerWallet(dbUser.id);
+        
+        token.dbUserId = dbUser.id;
+      }
+
+
       return token;
     },
     async session({ session, token }) {
       session.accessToken = token.accessToken as string;
-      // It's not recommended to expose the full user object.
-      // Only expose what's necessary for the client.
       if (session.user) {
-        // The type for session.user might need to be augmented to include 'role'
         (session.user as any).role = token.role;
+        (session.user as any).id = token.dbUserId;
       }
       return session;
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: '/api/auth/signin',
+  }
 };
+
+
+declare module 'next-auth' {
+  interface User {
+    sub?: string;
+    given_name?: string;
+    family_name?: string;
+    sa_id_number?: string;
+  }
+}
