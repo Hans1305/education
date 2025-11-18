@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, LogOut } from 'lucide-react';
+import { Menu, LogOut, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -21,11 +21,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
+import { Badge } from '../ui/badge';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '#skills', label: 'Skills' },
   { href: '#artisans', label: 'Artisans' },
-  { href: '/opportunities', label: 'Opportunities' },
+  {
+    label: 'Opportunities',
+    href: '/opportunities',
+    icon: Briefcase,
+    badge: {
+      text: 'NEW',
+      className: 'bg-primary text-primary-foreground',
+    },
+  },
   { href: '#recommend', label: 'Recommend' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -46,9 +56,14 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-primary"
+                className="transition-colors hover:text-primary flex items-center gap-2"
               >
                 {link.label}
+                {link.badge && (
+                  <Badge variant="default" className={cn('h-5', link.badge.className)}>
+                    {link.badge.text}
+                  </Badge>
+                )}
               </Link>
             ))}
           </nav>
