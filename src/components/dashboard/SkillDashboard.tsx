@@ -19,7 +19,7 @@ export function SkillDashboard() {
     {
       id: '1',
       title: 'Solar Panel Installation',
-      discipline: { name: 'Solar' },
+      discipline: 'Solar',
       nqfLevel: 4,
       seta: 'EWSETA',
       credits: 30,
@@ -30,7 +30,7 @@ export function SkillDashboard() {
     {
       id: '2',
       title: 'Advanced Arc Welding',
-      discipline: { name: 'Welding' },
+      discipline: 'Welding',
       nqfLevel: 5,
       seta: 'MERSETA',
       credits: 45,
@@ -98,7 +98,7 @@ export function SkillDashboard() {
               key={course.id}
               id={course.id}
               title={course.title}
-              discipline={course.discipline.name}
+              discipline={course.discipline}
               nqfLevel={course.nqfLevel}
               seta={course.seta}
               credits={course.credits}

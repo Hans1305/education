@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 export interface CourseCardProps {
   id: string;
   title: string;
-  discipline: 'Electrical' | 'Plumbing' | 'Solar' | 'HVAC' | 'Welding';
+  discipline: 'Electrical' | 'Plumbing' | 'Solar' | 'HVAC' | 'Welding' | 'General Maintenance';
   nqfLevel: number;
   seta: 'EWSETA' | 'MERSETA' | 'CETA' | 'FP&M SETA';
   credits: number;
