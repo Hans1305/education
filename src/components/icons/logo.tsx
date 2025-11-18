@@ -7,7 +7,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 200 50"
       width="140"
       height="35"
-      aria-label="Artsan Skills Afriq logo"
+      aria-label="ArtsanSkills AfriQ logo"
       {...props}
     >
       <defs>
@@ -24,7 +24,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         fontWeight="bold"
         fill="url(#logo-gradient)"
       >
-        Artsan Skills
+        ArtsanSkills
       </text>
       <text
         x="130"
@@ -34,7 +34,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         fontWeight="normal"
         fill="hsl(var(--foreground))"
       >
-        Afriq
+        AfriQ
       </text>
     </svg>
   );

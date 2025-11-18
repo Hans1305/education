@@ -7,7 +7,7 @@ import { AuthProvider } from '@/providers/AuthProvider';
 import { QueryProvider } from '@/providers/QueryProvider';
 
 export const metadata: Metadata = {
-  title: 'Artsan Skills Afriq',
+  title: 'ArtsanSkills AfriQ',
   description: 'Discover and connect with the finest artisans across Africa.',
 };
 

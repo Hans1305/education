@@ -63,7 +63,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 border-t pt-8 text-center text-sm text-muted-foreground font-as-body">
-          <p>&copy; {new Date().getFullYear()} Artsan Skills Afriq. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} ArtsanSkills AfriQ. All rights reserved.</p>
         </div>
       </div>
     </footer>
