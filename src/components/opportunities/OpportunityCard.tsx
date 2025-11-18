@@ -1,15 +1,16 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar, MapPin, Users, ExternalLink, Bookmark, BookmarkCheck, Briefcase, GraduationCap } from 'lucide-react';
-import { format, formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
 import { Opportunity } from '@/lib/data';
 import { cn } from '@/lib/utils';
+import { useSession } from 'next-auth/react';
 
 const typeInfo = {
     job: { icon: Briefcase, label: 'Job', color: 'bg-blue-500' },
@@ -25,8 +26,14 @@ interface OpportunityCardProps {
 }
 
 export function OpportunityCard({ opportunity, isFeatured = false }: OpportunityCardProps) {
+  const { data: session } = useSession();
   const [isSaved, setIsSaved] = useState(opportunity.isSaved);
   const [isApplying, setIsApplying] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const { icon: TypeIcon } = typeInfo[opportunity.type];
 
@@ -38,6 +45,11 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
   const daysLeft = Math.ceil(
     (new Date(opportunity.closing_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
   );
+
+  if (!isMounted) {
+    // Render nothing or a placeholder on the server and initial client render
+    return null;
+  }
 
   return (
     <motion.div
@@ -129,11 +141,11 @@ export function OpportunityCard({ opportunity, isFeatured = false }: Opportunity
 
         <CardFooter className="flex gap-2 pt-4 border-t">
           <Button
-            asChild
             variant="default"
             className="flex-1"
+            asChild
           >
-            <a href={`/opportunities/${opportunity.id}`} className="w-full">
+            <a href={`/opportunities/${opportunity.id}`}>
               View Details
             </a>
           </Button>
