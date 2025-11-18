@@ -4,9 +4,9 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 200 50"
-      width="140"
-      height="35"
+      viewBox="0 0 150 60"
+      width="120"
+      height="50"
       aria-label="ArtsanSkills AfriQ logo"
       {...props}
     >
@@ -17,8 +17,8 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         </linearGradient>
       </defs>
       <text
-        x="10"
-        y="35"
+        x="0"
+        y="25"
         fontFamily="'Montserrat', sans-serif"
         fontSize="28"
         fontWeight="bold"
@@ -27,8 +27,8 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
         ArtsanSkills
       </text>
       <text
-        x="135"
-        y="35"
+        x="0"
+        y="55"
         fontFamily="'Montserrat', sans-serif"
         fontSize="28"
         fontWeight="normal"
