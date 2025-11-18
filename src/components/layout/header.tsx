@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Menu, LogOut, Briefcase } from 'lucide-react';
+import { Menu, LogOut, Briefcase, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -23,10 +23,12 @@ import {
 } from '../ui/dropdown-menu';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
 
-const navLinks = [
-  { href: '#skills', label: 'Skills' },
-  { href: '#artisans', label: 'Artisans' },
+const baseNavLinks = [
+  { href: '/', label: 'Home', sectionId: '' },
+  { href: '/#skills', label: 'Skills', sectionId: 'skills' },
+  { href: '/#artisans', label: 'Artisans', sectionId: 'artisans' },
   {
     label: 'Opportunities',
     href: '/opportunities',
@@ -36,13 +38,25 @@ const navLinks = [
       className: 'bg-primary text-primary-foreground',
     },
   },
-  { href: '#recommend', label: 'Recommend' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#recommend', label: 'Recommend', sectionId: 'recommend' },
+  { href: '/#contact', label: 'Contact', sectionId: 'contact' },
 ];
 
 export function Header() {
   const { data: session } = useSession();
   const user = session?.user;
+  const pathname = usePathname();
+
+  const navLinks = baseNavLinks.map(link => {
+    const isHomePage = pathname === '/';
+    if (link.sectionId) {
+      return {
+        ...link,
+        href: isHomePage ? `#${link.sectionId}` : `/#${link.sectionId}`,
+      };
+    }
+    return link;
+  });
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
