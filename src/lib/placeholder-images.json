@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A vibrant African market scene with artisans at work.",
+      "imageUrl": "https://images.unsplash.com/photo-1687422808565-929533931584?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhZnJpY2FuJTIwbWFya2V0fGVufDB8fHx8MTc2MzQ0MTIzMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african market"
+    },
+    {
+      "id": "artisan-1",
+      "description": "Portrait of a female potter smiling.",
+      "imageUrl": "https://images.unsplash.com/photo-1626423567486-9c5fcb38199f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvdHRlcnxlbnwwfHx8fDE3NjM0NTM2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman potter"
+    },
+    {
+      "id": "artisan-2",
+      "description": "A male woodworker carving a piece of wood.",
+      "imageUrl": "https://images.unsplash.com/photo-1605125626499-e2c7efbd1ab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjB3b29kd29ya2luZ3xlbnwwfHx8fDE3NjM0NTM2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man woodworking"
+    },
+    {
+      "id": "artisan-3",
+      "description": "A woman weaving a colorful textile on a loom.",
+      "imageUrl": "https://images.unsplash.com/photo-1699640368217-9514aba80e58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHdlYXZpbmd8ZW58MHx8fHwxNzYzNDUzNjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman weaving"
+    },
+    {
+      "id": "artisan-4",
+      "description": "A blacksmith forging metal with sparks flying.",
+      "imageUrl": "https://images.unsplash.com/photo-1515588562968-3d1a385e4e4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW4lMjBibGFja3NtaXRofGVufDB8fHx8MTc2MzQ1MzYwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man blacksmith"
+    },
+    {
+      "id": "mobile-app-showcase",
+      "description": "A smartphone displaying the Artsan Skills Afriq mobile app interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1707836916010-3c4ad261936c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzYzNDAwNDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "app mockup"
+    }
+  ]
 }
