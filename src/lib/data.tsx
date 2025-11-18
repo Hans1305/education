@@ -1,4 +1,4 @@
-import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, type LucideIcon } from 'lucide-react';
+import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, Briefcase, Sprout, Aperture, Axe, type LucideIcon } from 'lucide-react';
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -15,6 +15,10 @@ export const skills: Skill[] = [
   { name: 'Beadwork', description: 'Jewelry and decoration.', Icon: Gem },
   { name: 'Painting', description: 'Canvas and mural art.', Icon: Paintbrush },
   { name: 'Metalwork', description: 'Forging and sculpture.', Icon: Palette },
+  { name: 'Leatherworking', description: 'Crafting bags, shoes, and accessories.', Icon: Briefcase },
+  { name: 'Basket Weaving', description: 'Interlacing natural fibers.', Icon: Sprout },
+  { name: 'Jewelry Making', description: 'Designing and creating wearable art.', Icon: Aperture },
+  { name: 'Sculpture', description: 'Three-dimensional art forms.', Icon: Axe },
 ];
 
 export interface Artisan {
