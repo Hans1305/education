@@ -18,18 +18,18 @@ export function MobileApp() {
     <section className="bg-secondary py-16 md:py-24">
       <div className="container grid items-center gap-12 lg:grid-cols-2">
         <div className="text-center lg:text-left">
-          <h2 className="text-3xl font-headline font-bold md:text-4xl">
+          <h2 className="text-3xl font-as-header font-bold md:text-4xl">
             Craftsmanship in Your Pocket
           </h2>
           <p className="mt-4 text-muted-foreground md:text-lg">
             Take the marketplace with you. Our mobile app makes it easier than ever to discover, connect, and collaborate with artisans on the go.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <Button size="lg" className="bg-accent hover:bg-accent/90">
+            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-secondary">
               <AppStoreIcon />
               <span className="ml-2">Download on the App Store</span>
             </Button>
-            <Button size="lg" variant="outline" className="border-2">
+            <Button size="lg" variant="outline" className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
               <PlayStoreIcon />
               <span className="ml-2">Get it on Google Play</span>
             </Button>
