@@ -1,0 +1,32 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "ipfsCid",
+          "type": "string"
+        },
+        {
+          "internalType": "uint8",
+          "name": "nqfLevel",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint16",
+          "name": "credits",
+          "type": "uint16"
+        }
+      ],
+      "name": "mintCertificate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}
