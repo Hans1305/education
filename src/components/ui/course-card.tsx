@@ -15,7 +15,21 @@ import { cn } from '@/lib/utils';
 export interface CourseCardProps {
   id: string;
   title: string;
-  discipline: 'Electrical' | 'Plumbing' | 'Solar' | 'HVAC' | 'Welding' | 'General Maintenance';
+  discipline:
+    | 'Electrical'
+    | 'Plumbing'
+    | 'Solar'
+    | 'HVAC'
+    | 'General Maintenance'
+    | 'Welding & Fabrication'
+    | 'Automotive Mechanics'
+    | 'Agricultural Equipment'
+    | 'Construction & Masonry'
+    | 'Water Treatment'
+    | 'Telecommunications'
+    | 'Carpentry & Joinery'
+    | 'Hospitality Equipment'
+    | 'General Maintenance';
   nqfLevel: number;
   seta: 'EWSETA' | 'MERSETA' | 'CETA' | 'FP&M SETA';
   credits: number;
