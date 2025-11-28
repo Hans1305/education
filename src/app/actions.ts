@@ -2,7 +2,8 @@
 
 import { artisanSkillRecommendation, ArtisanSkillRecommendationInput, ArtisanSkillRecommendationOutput } from '@/ai/flows/artisan-skill-recommendation';
 import { generateSearchSuggestions as generateSearchSuggestionsFlow, SearchSuggestionsInput, SearchSuggestionsOutput } from '@/ai/flows/search-functionality-enhancement';
-import { artisans, skills } from '@/lib/data';
+import { artisans } from '@/lib/artisans-data';
+import { skills } from '@/lib/data';
 
 /**
  * Gets artisan skill recommendations based on project requirements.

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { artisans, type Artisan } from '@/lib/data';
+import { artisans, type Artisan } from '@/lib/artisans-data';
 import {
   Card,
   CardContent,
