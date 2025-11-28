@@ -1,0 +1,34 @@
+mutation AddNewShop($artisanId: UUID!, $name: String!, $contactEmail: String!) @auth(level: USER) {
+  shop_insert(data: {artisanId: $artisanId, name: $name, contactEmail: $contactEmail, createdAt_expr: "request.time"})
+}
+
+query ListProductsByCategory($category: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products(where: {category: {eq: $category}}) {
+    id
+    name
+    description
+    price
+    imageUrls
+  }
+}
+
+mutation CreateReviewForProduct($productId: UUID!, $rating: Int!, $comment: String) @auth(level: USER) {
+  review_insert(data: {productId: $productId, customerId_expr: "auth.uid", rating: $rating, comment: $comment, createdAt_expr: "request.time"})
+}
+
+query GetShopByArtisan(@authLevel: AccessLevel!) @auth(level: USER) {
+  shops(where: {artisanId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    description
+    contactEmail
+    logoUrl
+    products_on_shop {
+      id
+      name
+      description
+      price
+      imageUrls
+    }
+  }
+}

@@ -8,7 +8,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { OpportunityForm } from './OpportunityForm';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
-import { opportunities as mockOpportunities, Opportunity } from '@/lib/data';
+import { opportunities as mockOpportunities, Opportunity } from '@/lib/opportunities-data';
+
 
 export function OpportunityManager() {
   const [showForm, setShowForm] = useState(false);

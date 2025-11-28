@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Opportunity } from '@/lib/data';
+import { Opportunity } from '@/lib/opportunities-data';
 import { useToast } from '@/hooks/use-toast';
 
 const opportunitySchema = z.object({

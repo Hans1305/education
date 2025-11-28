@@ -18,7 +18,7 @@ import { Badge } from '@/components/ui/badge';
 import { Search, Filter, Bell } from 'lucide-react';
 import { OpportunityCard } from '@/components/opportunities/OpportunityCard';
 import { useSession } from 'next-auth/react';
-import { Opportunity } from '@/lib/data';
+import { Opportunity } from '@/lib/opportunities-data';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function OpportunitiesPortal() {
@@ -29,12 +29,13 @@ export default function OpportunitiesPortal() {
   
   const searchParams = useSearchParams();
   const { data: session } = useSession();
-  const isSignedIn = !!session;
 
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  const isSignedIn = !!session;
 
   useEffect(() => {
     fetchOpportunities();

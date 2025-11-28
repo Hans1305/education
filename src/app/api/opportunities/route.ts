@@ -1,6 +1,6 @@
 
 import { NextResponse, type NextRequest } from 'next/server';
-import { opportunities } from '@/lib/data';
+import { opportunities } from '@/lib/opportunities-data';
 
 /**
  * GET /api/opportunities - List opportunities

@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TrendingUp, Briefcase, GraduationCap, FileText } from 'lucide-react';
-import { Opportunity } from '@/lib/data';
+import { Opportunity } from '@/lib/opportunities-data';
 import { Skeleton } from '../ui/skeleton';
 
 interface OpportunityWidgetProps {
@@ -85,7 +85,6 @@ export default function OpportunityWidget({ userId, userSkills = [] }: Opportuni
                   <Button
                     size="sm"
                     className="rounded-as-button"
-                    asChild
                   >
                     <a href={`/opportunities/${opp.id}`}>View</a>
                   </Button>

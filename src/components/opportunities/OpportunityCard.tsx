@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar, MapPin, Users, ExternalLink, Bookmark, BookmarkCheck, Briefcase, GraduationCap } from 'lucide-react';
 import { format } from 'date-fns';
-import { Opportunity } from '@/lib/data';
+import { Opportunity } from '@/lib/opportunities-data';
 import { cn } from '@/lib/utils';
 import { useSession } from 'next-auth/react';
 
