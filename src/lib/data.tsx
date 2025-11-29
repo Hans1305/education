@@ -22,7 +22,7 @@ export const skills: Skill[] = [
   { name: 'Electrical', description: 'Residential/commercial wiring, safety, code compliance', Icon: Plug },
   { name: 'Plumbing', description: 'Pipefitting, drainage, water systems, installation', Icon: Droplets },
   { name: 'Solar', description: 'PV installation, maintenance, grid integration', Icon: Sun },
-  { name 'HVAC', description: 'Residential & Commercial (R410A, VRF systems, troubleshooting)', Icon: Thermometer },
+  { name: 'HVAC', description: 'Residential & Commercial (R410A, VRF systems, troubleshooting)', Icon: Thermometer },
   { name: 'General Maintenance', description: 'Multi-family, facilities maintenance', Icon: Wrench },
   { name: 'Welding & Fabrication', description: 'MIG/TIG/ARC, structural steel, pipeline', Icon: ShieldCheck },
   { name: 'Automotive Mechanics', description: 'Diesel/petrol engines, diagnostics, EV basics', Icon: Car },
