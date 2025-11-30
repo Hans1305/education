@@ -16,7 +16,7 @@ mutation CreateReviewForProduct($productId: UUID!, $rating: Int!, $comment: Stri
   review_insert(data: {productId: $productId, customerId_expr: "auth.uid", rating: $rating, comment: $comment, createdAt_expr: "request.time"})
 }
 
-query GetShopByArtisan($authLevel: AccessLevel!) @auth(level: USER) {
+query GetShopByArtisan @auth(level: USER) {
   shops(where: {artisanId: {eq_expr: "auth.uid"}}) {
     id
     name

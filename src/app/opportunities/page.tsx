@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Input } from '@/components/ui/input';
@@ -21,7 +21,23 @@ import { useSession } from 'next-auth/react';
 import { Opportunity } from '@/lib/opportunities-data';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export default function OpportunitiesPortal() {
+function OpportunitiesSkeleton() {
+  return (
+      <div className="min-h-screen bg-background">
+           <div className="relative overflow-hidden bg-as-gradient py-16">
+           </div>
+           <div className="container mx-auto px-4 py-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {[...Array(6)].map((_, i) => (
+                  <Skeleton key={i} className="h-80 w-full rounded-as-card" />
+                  ))}
+              </div>
+           </div>
+      </div>
+  );
+}
+
+function OpportunitiesPortalContent() {
   const [opportunities, setOpportunities] = useState<Opportunity[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -29,11 +45,6 @@ export default function OpportunitiesPortal() {
   
   const searchParams = useSearchParams();
   const { data: session } = useSession();
-
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const isSignedIn = !!session;
 
@@ -59,26 +70,8 @@ export default function OpportunitiesPortal() {
     const params = new URLSearchParams();
     if (searchQuery) params.set('search', searchQuery);
     if (selectedType !== 'all') params.set('type', selectedType);
-    // In a real app with Next.js App Router, you'd use router.push
     window.location.search = params.toString();
   };
-
-  if (!isMounted) {
-    return (
-        <div className="min-h-screen bg-background">
-             <div className="relative overflow-hidden bg-as-gradient py-16">
-                 {/* Omitting motion components for skeleton */}
-             </div>
-             <div className="container mx-auto px-4 py-8">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {[...Array(6)].map((_, i) => (
-                    <Skeleton key={i} className="h-80 w-full rounded-as-card" />
-                    ))}
-                </div>
-             </div>
-        </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -219,5 +212,13 @@ export default function OpportunitiesPortal() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function OpportunitiesPortal() {
+  return (
+    <Suspense fallback={<OpportunitiesSkeleton />}>
+      <OpportunitiesPortalContent />
+    </Suspense>
   );
 }
