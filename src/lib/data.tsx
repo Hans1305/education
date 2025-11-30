@@ -1,6 +1,9 @@
 
 
 import { Gem, Hammer, Paintbrush, Scissors, Scan, Palette, Briefcase, Sprout, Aperture, Axe, type LucideIcon, Wrench, Plug, Droplets, Sun, Thermometer, ShieldCheck, Car, Tractor, HardHat, Waves, Signal, DoorClosed, Utensils } from 'lucide-react';
+import { opportunities } from './opportunities-data';
+import type { Opportunity } from './opportunities-data';
+export type { Opportunity };
 
 export interface Skill {
   name: string;
@@ -30,6 +33,6 @@ export const skills: Skill[] = [
   { name: 'Construction & Masonry', description: 'Bricklaying, concrete work, scaffolding', Icon: HardHat },
   { name: 'Water Treatment', description: 'Rural water systems, pump maintenance', Icon: Waves },
   { name: 'Telecommunications', description: 'Fiber optics, tower installation', Icon: Signal },
-  { name: 'Carpentry & Joinery', description: 'Furniture, roofing, formwork', Icon: DoorClosed },
+  { name 'Carpentry & Joinery', description: 'Furniture, roofing, formwork', Icon: DoorClosed },
   { name: 'Hospitality Equipment', description: 'Commercial kitchen maintenance, refrigeration', Icon: Utensils },
 ];
